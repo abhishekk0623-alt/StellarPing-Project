@@ -1,0 +1,8 @@
+venv/
+.env/
+Scripts/
+__pycache__/
+*.pyc 
+.vscode/
+Thumbs.db
+*.log

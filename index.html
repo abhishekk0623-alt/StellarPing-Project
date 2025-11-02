@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>StellarPing Dashboard</title>
+  <style>
+    body { font-family: Arial; margin: 24px; }
+    .ok { color: green; } .fail { color: red; }
+  </style>
+</head>python send_ping.py
+<body>
+  <h2>StellarPing — Recent Pings</h2>
+  <p>Account: <span id="acct"></span></p>
+  <ul id="list"></ul>
+
+<script>
+const PUB = "GDWXD2JSG2IDMXVEIOPIEJFHNSO62EPSRGLA4RGEGUDQ5PIWJGZUWZLH";
+document.getElementById('acct').textContent = PUB;
+async function load() {
+  const r = await fetch(`https://horizon-testnet.stellar.org/accounts/${PUB}/transactions?limit=20&order=desc`);
+  const data = await r.json();
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  (data._embedded.records || []).forEach(tx => {
+    const memo = tx.memo || '';
+    const status = memo.includes('OK') ? 'ok' : 'fail';
+    const li = document.createElement('li');
+    li.innerHTML = `<b>${tx.created_at}</b> — <span class="${status}">${memo}</span>`;
+    list.appendChild(li);
+  });
+}
+load();
+setInterval(load, 10000);
+</script>
+</body>
+</html>
